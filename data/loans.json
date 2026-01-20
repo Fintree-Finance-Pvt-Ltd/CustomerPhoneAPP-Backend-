@@ -1,0 +1,14 @@
+[
+{
+"loanId": "LN001",
+"customerName": "Vishal Yadav",
+"amount": 50000,
+"status": "Active"
+},
+{
+"loanId": "LN002",
+"customerName": "Amit Sharma",
+"amount": 75000,
+"status": "Closed"
+}
+]
