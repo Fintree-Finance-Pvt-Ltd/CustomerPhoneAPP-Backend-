@@ -12,17 +12,6 @@ const db = mysql.createConnection({
 
 
 
-// import mysql from "mysql2";
-
-// const db = mysql.createConnection({
-//   host: "217.21.80.3",
-//   user: "u341672715_LMS_PROD_F",
-//   password: "F!!ntree@2025",
-//   database: "u341672715_FLMS_PROD",
-//   port: 5000
-// });
-
-
 
 
 db.connect((err) => {
