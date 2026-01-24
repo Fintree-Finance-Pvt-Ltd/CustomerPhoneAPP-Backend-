@@ -5,27 +5,38 @@ import { authenticateToken } from "../../middleware/authMiddleware.js";
 const router = express.Router();
 
 // ================= LOAN DETAILS =================
-router.get("/loan-details", authenticateToken, (req, res) => {
-  const sql = `
-    SELECT
-      customer_name,
-      lan,
-      mobile_number,
-      emi_amount,
-      loan_tenure
-    FROM loan_booking_zypay_customer
-    WHERE lan = ?
-    LIMIT 1
-  `;
+router.get("/loan-details", authenticateToken, async (req, res) => {
+  try {
+    console.log("Loan Details hit");
+    console.log("LAN from token:", req.lan);
+    console.log("Customer ID from token:", req.customerId);
 
-  db.query(sql, [req.lan], (err, results) => {
-    if (err) {
-      return res.status(500).json({ message: "Database error" });
+    const sql = `
+      SELECT
+        customer_name,
+        lan,
+        mobile_number,
+        emi_amount,
+        loan_tenure
+      FROM loan_booking_zypay_customer
+      WHERE TRIM(lan) = TRIM(?)
+      LIMIT 1
+    `;
+
+    const [results] = await db.query(sql, [req.lan]);
+
+    console.log("Loan Details DB result:", results);
+
+    if (!results.length) {
+      return res.json({});
     }
 
-    res.json(results[0] || {});
-  });
+    res.json(results[0]);
+  } catch (err) {
+    console.error("Loan Details DB error:", err);
+    res.status(500).json({ message: "Database error" });
+  }
 });
 
-//  ABSOLUTELY REQUIRED
+// ✅ REQUIRED
 export default router;
